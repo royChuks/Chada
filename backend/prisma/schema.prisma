@@ -1,0 +1,210 @@
+// ─── Chada Database Schema ───
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Users ──
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  password String // hashed with bcryptjs
+  bio String?
+  avatarUrl String?
+  level Int @default(1)
+  xp Int @default(0)
+  tracks String[] // array of track IDs
+  pushToken String? // Expo push token
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  posts Post[]
+  comments Comment[]
+  messages Message[] @relation("SentMessages")
+  received Message[] @relation("ReceivedMessages")
+  resources Resource[]
+  courses Course[]
+  portfolios Portfolio[]
+  prefs NotificationPref?
+  xpEvents XpEvent[]
+  likes PostLike[]
+  collaborations PortfolioCollaborator[]
+  instructedSessions ClassSession[] @relation("InstructorSessions")
+  enrollments ClassEnrollment[]
+}
+
+// ── Posts ──
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  type      String   @default("post") // post, announcement, win
+  trackId   String?
+  pinned    Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author   User      @relation(fields: [authorId], references: [id])
+  comments Comment[]
+  likes    PostLike[]
+}
+
+model PostLike {
+  id     String @id @default(cuid())
+  postId String
+  userId String
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  body      String
+  postId    String
+  authorId  String
+  createdAt DateTime @default(now())
+
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id])
+}
+
+// ── Messages ──
+model Message {
+  id         String   @id @default(cuid())
+  body       String
+  senderId   String
+  receiverId String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("SentMessages", fields: [senderId], references: [id])
+  receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+}
+
+// ── Resources ──
+model Resource {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  url         String
+  type        String   // link, doc, prompt, tool
+  trackId     String?
+  authorId    String
+  createdAt   DateTime @default(now())
+
+  author User @relation(fields: [authorId], references: [id])
+}
+
+// ── Courses ──
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  trackId     String?
+  hostLink    String?  // WhatsApp/Telegram link
+  authorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  author  User             @relation(fields: [authorId], references: [id])
+  modules CourseModule[]
+}
+
+model CourseModule {
+  id String @id @default(cuid())
+  title String
+  description String?
+  courseId String
+  sortOrder Int
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+// ── Class Sessions ──
+model ClassSession {
+  id String @id @default(cuid())
+  title String
+  description String?
+  trackId String
+  hostPlatform String // "whatsapp" | "telegram" | "zoom"
+  hostLink String
+  scheduledAt DateTime
+  duration Int @default(60)
+  instructorId String
+  createdAt DateTime @default(now())
+
+  instructor User @relation("InstructorSessions", fields: [instructorId], references: [id])
+  enrollments ClassEnrollment[]
+
+  @@index([trackId])
+  @@index([scheduledAt])
+}
+
+model ClassEnrollment {
+  id String @id @default(cuid())
+  sessionId String
+  userId String
+  enrolledAt DateTime @default(now())
+
+  session ClassSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([sessionId, userId])
+}
+
+// ── Portfolios ──
+model Portfolio {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  skills      String[]
+  projectUrl  String?
+  userId      String
+  createdAt   DateTime @default(now())
+
+  user          User                      @relation(fields: [userId], references: [id])
+  collaborators PortfolioCollaborator[]
+}
+
+model PortfolioCollaborator {
+  id          String @id @default(cuid())
+  portfolioId String
+  userId      String
+
+  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@unique([portfolioId, userId])
+}
+
+// ── Notification Preferences ──
+model NotificationPref {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  techEnabled  Boolean @default(true)
+  moneyEnabled Boolean @default(true)
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+// ── XP Events ──
+model XpEvent {
+  id String @id @default(cuid())
+  userId String
+  amount Int
+  reason String // post_created, comment_created, like_received, post_pinned, resource_shared, course_created, profile_completed, portfolio_item_added, class_enrolled, daily_login
+  referenceId String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}

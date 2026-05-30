@@ -1,0 +1,63 @@
+hada/                                 # Monorepo root
+├── mobile/                            # React Native + Expo SDK 54
+│   ├── src/
+│   │   ├── services/                  # ✅ 13 API service files (not wired yet)
+│   │   │   ├── api.ts                 # Fetch client with JWT interceptor
+│   │   │   ├── auth.ts               # signup, login, refresh, getMe
+│   │   │   ├── posts.ts              # Feed CRUD + likes + comments
+│   │   │   ├── tracks.ts             # Tracks listing + detail
+│   │   │   ├── resources.ts          # Resource CRUD
+│   │   │   ├── messages.ts           # Conversations + messages
+│   │   │   ├── courses.ts            # Course + module management
+│   │   │   ├── classes.ts            # Class sessions + enrollment
+│   │   │   ├── portfolios.ts         # Portfolio CRUD + collaborators
+│   │   │   ├── xp.ts                 # XP history + leaderboard
+│   │   │   ├── notifications.ts      # Push token + prefs
+│   │   │   ├── websocket.ts          # WS connection manager
+│   │   │   └── upload.ts             # Cloudinary helpers
+│   │   ├── screens/                   # 16 screens (all on mock data)
+│   │   ├── store/useAppStore.ts       # Zustand (still mock data)
+│   │   ├── utils/mockData.ts          # All mock data
+│   │   ├── types/
+│   │   ├── components/
+│   │   ├── navigation/
+│   │   └── theme/
+│   ├── assets/
+│   ├── App.tsx
+│   └── package.json
+├── backend/                           # ✅ Hono API server (all 6 phases)
+│   ├── src/
+│   │   ├── routes/                   # 14 route files ✅
+│   │   │   ├── auth.ts               # signup, login, refresh, me
+│   │   │   ├── users.ts              # list, get, update profile
+│   │   │   ├── posts.ts              # CRUD + like + pin + XP awards
+│   │   │   ├── comments.ts           # CRUD + auth fixed ✅
+│   │   │   ├── resources.ts          # CRUD
+│   │   │   ├── tracks.ts             # list with counts
+│   │   │   ├── messages.ts           # conversations, history, send, read
+│   │   │   ├── xp.ts                 # history + summary
+│   │   │   ├── leaderboard.ts        # top users by XP
+│   │   │   ├── portfolios.ts         # CRUD + collaborators
+│   │   │   ├── courses.ts            # CRUD + modules
+│   │   │   ├── classes.ts            # CRUD + enroll/unenroll
+│   │   │   ├── admin.ts              # stats + seed (adminOnly middleware)
+│   │   │   └── notifications.ts      # prefs + push token
+│   │   ├── middleware/auth.ts         # JWT auth + adminOnly + no fallbacks
+│   │   ├── services/
+│   │   │   ├── xp.ts                 # awardXp with atomic transactions
+│   │   │   └── push.ts               # Expo Push notification helper
+│   │   ├── ws/index.ts               # WebSocket types
+│   │   ├── lib/prisma.ts             # Prisma client singleton
+│   │   └── index.ts                  # Server entry + WS handler + dotenv
+│   ├── prisma/
+│   │   └── schema.prisma             # 11 models, synced ✅
+│   ├── Dockerfile                     # ✅ Multi-stage build
+│   ├── package.json
+│   └── tsconfig.json
+├── docker-compose.yml                # ✅ PostgreSQL + Redis (running)
+├── render.yaml                        # ✅ Render deployment config
+├── .env.example
+├── .gitignore
+├── Chada-architecture-and-phases.md
+├── Chada-backend-phases.md
+└── Chada-app.txt.txt

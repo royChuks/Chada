@@ -1,0 +1,126 @@
+Chada
+App Planning Document
+AI Learning Group — Internal Community App
+Overview
+Chada is a barebones mobile app built for an AI learning group covering two main categories: Real Tech Skills (Web Dev, App Dev, UI/UX, Graphics, Video Editing, AI Tools, Database, Cybersecurity) and Money-Making Strategies (Freelancing, Digital Products, Affiliate Marketing, YouTube, E-commerce, Print-on-Demand, Faceless Marketing, Online Businesses, Multiple Income Streams). The app serves as a private hub for team members to stay connected, share updates, and access shared resources — without the noise of full-featured platforms.
+The philosophy is simple: minimal features, maximum focus. No feature bloat. No unnecessary complexity. Just what the team needs to communicate and grow together.
+
+Design Principle: Stay as lean as possible. Every feature must justify its existence. If it can be simpler, make it simpler.
+
+Design System
+Reference: Pinterest UI/UX screenshots (Plark app + Crypto/Finance app)
+
+Color Palette
+–Primary: Deep teal/green (#0A3D3D or similar)
+–Secondary: Soft mint/green (#5EBD8E or similar)
+–Background (Dark Mode): Deep teal gradient (#0A2A2A → #0D3B3B)
+–Background (Light Mode): White (#FFFFFF) with green accents
+–Cards: Semi-transparent white (dark) / solid white (light)
+–Text: White on dark, dark gray (#1A1A1A) on light
+–Accents: Green buttons, subtle green gradients
+
+Typography
+–Headings: Bold, modern sans-serif (e.g., Inter, Poppins, or SF Pro)
+–Body: Regular weight, clean readability
+–Labels/Captions: Light weight, smaller size
+
+Layout & Components
+–Cards: Rounded corners (12–16px), soft shadows, consistent padding
+–Buttons: Rounded pill shapes, solid fills or outlined
+–Bottom Navigation: 4–5 icons with labels (Home, Tracks, Feed, Profile, Messages)
+–Banner Cards: Featured content, announcements, or course highlights
+–Category Pills: Horizontal scrollable tabs for track filtering
+–Profile Cards: Avatar + name + status badge
+
+Visual Style
+–Rounded corners on all interactive elements
+–Soft shadows and subtle gradients (no harsh edges)
+–Clean whitespace, generous spacing
+–Icons: Outlined or duotone style, consistent stroke weight
+–Hero illustrations optional but encouraged (track-specific imagery)
+
+Dark / Light Mode Support
+–Both themes available, toggled by user preference
+–Dark mode as default (matches reference screenshots)
+–Light mode as alternative for readability preference
+
+Core Purpose
+•Keep team members connected and updated across disciplines
+•Share learning resources, tools, and AI prompts in one place
+•Announce wins, updates, and milestones within the group
+•Serve as a private community separate from social media distractions
+•Enable members to build a portfolio and showcase their work
+
+Features & Functionality
+What's In
+
+Member Feed / Announcements
+–A shared feed where members post updates, wins, and what they're building
+–Admin-pinned announcements visible at the top
+
+Tracks / Services
+–Sections organized by two main categories:
+  • Real Tech Skills: Web Development, App Development, UI/UX Design, Graphics Design, Video Editing, AI Tools & Automation, Database & Backend Basics, Cybersecurity Basics
+  • Money-Making Strategies: Freelancing & Client Hunting, Digital Product Creation, Affiliate Marketing, YouTube & Content Monetization, E-commerce & Dropshipping, Print-on-Demand, Faceless Digital Marketing, Building Online Businesses, Multiple Income Streams
+–Members can post and follow specific services relevant to them
+
+Resource & Learning Material Sharing
+–Share links, tools, AI prompts, articles, and learning materials
+–Two-way exchange: members can send and receive learning materials
+–Organized by service so resources are easy to find
+
+Learning Materials
+–Send and receive learning materials between members
+–Supports documents, links, prompts, and reference content
+
+Member Profiles & Portfolio Pages
+–Name, profile photo, focus area (track)
+–Short bio: what they're currently working on or learning
+–Each member gets their own personal page
+–Portfolio section: showcase skills, projects worked on, and technologies used
+–Project collaboration tagging: if a member worked on a project with someone else, that person can be tagged
+–Status indicator showing progress level within the team and community rank
+
+Direct Messages (DMs)
+–Simple one-on-one messaging between members
+–No group DMs, no message threading, no read receipts — minimal by design
+–Focused on coordination, not social chat
+
+Classes (Hosted on Third-Party Platforms)
+–Classes are taken and hosted externally (WhatsApp, Telegram, etc.)
+–App serves as both the source of truth (scheduling, links, enrollment) and a directory to discover classes
+–Track which classes a member has taken
+
+Course Management
+–Course creation and management within the app
+–Organized by channels / tracks
+–Third-party host links attached to each course (WhatsApp group invite, Telegram channel, etc.)
+–Updates pushed to members when new courses are created or existing ones are updated
+
+Team Member Status & Levels
+–Progress tracking showing how far a member has advanced in the team
+–Community level / rank system
+–Simple gamification (e.g., levels based on contributions, classes completed, materials shared)
+–Can be tracked both automatically and via manual admin input
+
+Push Notifications
+–Alerts for new posts, pinned announcements, resource drops, DMs, and course updates in followed tracks
+–Simple on/off toggle per track — no notification spam
+
+Third-Party Integrations (Minimum)
+–Limited integrations with platforms used for class hosting (WhatsApp, Telegram)
+–No heavy integrations (no Slack, Notion, etc.)
+
+What's Out (Deliberately Excluded)
+•Video or voice calls
+•Complex role/permission management
+•Full-scale third-party integrations (Slack, Notion, etc.)
+•Analytics dashboards or admin reporting
+•Group DMs or advanced messaging features
+
+Open Questions
+The following need to be decided before development begins:
+•Tech stack: React Native / Expo 
+•Expected member size at launch: small closed group or open community?
+•AI integration from day one, or post-MVP addition?
+Chada — Internal Planning Doc  |  v0.3  |  May 2026
